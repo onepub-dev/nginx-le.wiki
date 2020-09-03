@@ -1,10 +1,8 @@
 The following example docker-compose.yaml shows Nginx-LE paired with a tomcat java server as the backend Web Application Server.
 
-Each of the ${some value} entries are values for a Docker environment variable.
+It also assumes that you are running a local mail server on port 1025.
 
-For this docker-compose.yaml to work you need to have an environment variable for each of these.
 
-Alternatively you can replace each ${some value} with a hard coded value.
 
 ```yaml
 version: '3.3'
@@ -21,19 +19,13 @@ services:
     environment:
       - BASE_DIR=/var/local/myapp
       - TZ=Australia/Melbourne
-      - SMTP_SERVER=${SMTP_SERVER}
-      - SMTP_SERVER_PORT=${SMTP_SERVER_PORT}
-      - DB_USERNAME=${DB_USERNAME}
-      - DB_PASSWORD=${DB_PASSWORD}  # needs to be set in the host environment.
-      - DB_SCHEMA=${DB_SCHEMA}
-      - DB_HOST=${DB_HOST}
-      - DB_PORT=${DB_PORT}
+      - SMTP_SERVER="localhost"
+      - SMTP_SERVER_PORT="1025"
     volumes:
       - /opt/tomcat/config/context.xml:/usr/local/tomcat/conf/context.xml
       - /opt/tomcat/config/server.xml:/usr/local/tomcat/conf/server.xml
       - /opt/tomcat/webapps:/usr/local/tomcat/webapps
-      - /opt/auditor/config:/var/local/auditor/config
-      - /var/log/tomcat/auditor:/usr/local/auditor/logs
+      - /var/log/tomcat/mylogs:/usr/local/mylogs/logs
     logging:
       driver: "journald"
 
@@ -47,16 +39,16 @@ services:
       - "443:443"
     network_mode: "host"
     environment:
-      HOSTNAME: ${HOSTNAME} 
-      DOMAIN: ${DOMAIN}
-      TLD: ${CERT_TLD}  
+      HOSTNAME: developer1
+      DOMAIN: "acme.com.au"
+      TLD: "com.au"
       EMAIL_ADDRESS: "me@acme.com.au"
       DOMAIN_WILDCARD: "false"
       AUTO_ACQUIRE: "true"
       PRODUCTION: "false" # changed to true to get a live certificate
       AUTH_PROVIDER: "cloudflare"
-      AUTH_PROVIDER_TOKEN: ${CLOUDFLARE_API_TOKEN}
-      AUTH_PROVIDER_EMAIL_ADDRESS: ${CLOUDFLARE_EMAIL}
+      AUTH_PROVIDER_TOKEN: "XXXXXXX"
+      AUTH_PROVIDER_EMAIL_ADDRESS: "me@acme.com.au"
       EMAIL_ADDRESS: "me@acme.com.au"
       SMTP_SERVER: "localhost"
       SMTP_SERVER_PORT: "1025"
