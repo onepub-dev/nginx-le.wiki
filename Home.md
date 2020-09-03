@@ -20,8 +20,8 @@ for Public facing servers, works with any DNS server
 support for wildcard certificates
 makes it easy for a developer to acquire a live certificate.
 
-* Documentation
-* Install Guide
+* [Documentation](https://github.com/bsutton/nginx-le#readme.md)
+* [Install Guide](https://github.com/bsutton/nginx-le/wiki/Installing-Nginx-LE-cli-Tooling)
 * [Quick start guides](https://github.com/bsutton/nginx-le/wiki/Quick-Start-Guides) 
 
 
