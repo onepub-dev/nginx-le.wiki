@@ -10,6 +10,14 @@ You use a web application server that runs on your local PC and it listens on po
 
 [Guide](https://github.com/bsutton/nginx-le/wiki/Create-a-Web-Server-on-a-developers-PC-using-Cloudflare)
 
+# Use docker-compose
+
+## Scenario
+
+You are deploying Nginx-LE as a production server using docker-compose to configure the server.
+
+
+
 
 
 
