@@ -9,14 +9,9 @@ services:
   tomcat:
     container_name: tomcat
     image: tomcat:9-jdk11
-    depends_on:
-      - mysql
     network_mode: "host"
-#    ports:
-#      - "80:8080"
-#      - "443:8443"
     environment:
-      - BASE_DIR=/var/local/auditor
+      - BASE_DIR=/var/local/myapp
       - TZ=Australia/Melbourne
       - SMTP_SERVER=${SMTP_SERVER}
       - SMTP_SERVER_PORT=${SMTP_SERVER_PORT}
@@ -31,12 +26,9 @@ services:
       - /opt/tomcat/webapps:/usr/local/tomcat/webapps
       - /opt/auditor/config:/var/local/auditor/config
       - /var/log/tomcat/auditor:/usr/local/auditor/logs
-
     logging:
       driver: "journald"
 
-
-  
   # Nginx with Lets Encrypt
   nginx-le:
     container_name: nginx-le
@@ -66,7 +58,5 @@ services:
       - /opt/nginx/include:/etc/nginx/include
     logging:
       driver: "journald"
-
-
   
 ```
