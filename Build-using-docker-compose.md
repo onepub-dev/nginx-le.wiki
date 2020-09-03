@@ -68,3 +68,37 @@ services:
       driver: "journald"
   
 ```
+
+On your host you need to create the following files in /opt/nginx/include
+
+tomcat.location
+```
+location / {
+      	#try_files $uri $uri/ =404;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_redirect off;
+        proxy_max_temp_file_size 0;
+        proxy_pass http://tomcat/;
+        proxy_read_timeout 300;
+}
+```
+
+tomcat.upstream
+```
+upstream tomcat {
+    server localhost:8080 fail_timeout=0;
+}
+
+```
+
+Now you are ready to start you container:
+
+```
+docker compose up
+```
+
+
