@@ -1,3 +1,11 @@
+The following example docker-compose.yaml shows Nginx-LE paired with a tomcat java server as the backend Web Application Server.
+
+Each of the ${some value} entries are values for a Docker environment variable.
+
+For this docker-compose.yaml to work you need to have an environment variable for each of these.
+
+Alternatively you can replace each ${some value} with a hard coded value.
+
 ```yaml
 version: '3.3'
 
@@ -29,7 +37,7 @@ services:
     logging:
       driver: "journald"
 
-  # Nginx with Lets Encrypt
+  # Nginx-LE configuration
   nginx-le:
     container_name: nginx-le
     image: noojee/nginx-le:latest
