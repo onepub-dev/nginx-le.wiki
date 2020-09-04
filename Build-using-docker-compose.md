@@ -1,4 +1,4 @@
-The following example docker-compose.yaml shows Nginx-LE paired with a tomcat java server as the backend Web Application Server.
+The following example docker-compose.yaml shows Nginx-LE proxy in requests through to a web application server on port 8080.
 
 It also assumes that you are running a local mail server on port 1025.
 
@@ -11,24 +11,6 @@ volumes:
   certificates:
 
 services:
-  # configure tomcat as the backend web application server
-  tomcat:
-    container_name: tomcat
-    image: tomcat:9-jdk11
-    network_mode: "host"
-    environment:
-      - BASE_DIR=/var/local/myapp
-      - TZ=Australia/Melbourne
-      - SMTP_SERVER="localhost"
-      - SMTP_SERVER_PORT="1025"
-    volumes:
-      - /opt/tomcat/config/context.xml:/usr/local/tomcat/conf/context.xml
-      - /opt/tomcat/config/server.xml:/usr/local/tomcat/conf/server.xml
-      - /opt/tomcat/webapps:/usr/local/tomcat/webapps
-      - /var/log/tomcat/mylogs:/usr/local/mylogs/logs
-    logging:
-      driver: "journald"
-
   # Nginx-LE configuration
   nginx-le:
     container_name: nginx-le
@@ -53,6 +35,7 @@ services:
       SMTP_SERVER: "localhost"
       SMTP_SERVER_PORT: "1025"
       DEBUG: "false"
+      START_PAUSED: "false"
     volumes:
       - certificates:/etc/letsencrypt
       - /opt/nginx/include:/etc/nginx/include
@@ -63,7 +46,7 @@ services:
 
 On your host you need to create the following files in /opt/nginx/include
 
-tomcat.location
+my_web_app_server.location
 ```
 location / {
       	#try_files $uri $uri/ =404;
@@ -74,14 +57,14 @@ location / {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_redirect off;
         proxy_max_temp_file_size 0;
-        proxy_pass http://tomcat/;
+        proxy_pass http://my_web_app_server/;
         proxy_read_timeout 300;
 }
 ```
 
-tomcat.upstream
+my_web_app_server.upstream
 ```
-upstream tomcat {
+upstream my_web_app_server {
     server localhost:8080 fail_timeout=0;
 }
 
